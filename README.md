@@ -34,11 +34,18 @@ All CSV datasets contain Croatian and Serbian raw/per-million frequencies alongs
 * `figures/`: Figures illustrating category distributions and frequency comparisons.
 
 ## Preprocessing & Methodology Notes
-[ここに前処理や分析手法に関する注記を記入]
+1. **Token Filtering & Normalization (`lemma_frequency_vert.py`):** Structural XML markup lines and punctuation tokens (MULTEXT-East tags starting with `Z`) are excluded prior to counting so they do not inflate total token counts. All lemmas are lowercased and aggregated across part-of-speech (POS) tags.
+2. **Frequency Filtering & Statistical Metrics (`compare_all.py` / `classify_differences.py`):** Lemmas with a combined raw frequency below `100` (`--min-count 100`) across both corpora are excluded to avoid unreliable frequency ratios. Relative frequencies are normalized per million tokens (IPM). To keep `log_ratio` finite when a lemma has zero occurrences in one corpus, zero counts are smoothed with `0.5` prior to computing $\log_2(\text{IPM}_{\text{hr}} / \text{IPM}_{\text{sr}})$. Statistical reliability/significance is evaluated using Dunning's log-likelihood ($G^2$).
+3. **Hierarchical Classification (`classify_differences.py`):** Each lemma is assigned to a single category in the following priority order:
+   * **Proper nouns (`proper_noun`):** Lemmas where proper noun tags (`Np`) account for at least 50% (`--proper-threshold 0.5`) of combined occurrences.
+   * **Foreign/Residual (`foreign`):** Remaining lemmas whose most frequent combined POS tag is `X`.
+   * **Phonological/Orthographic correspondences (`pronunciation`):** Remaining lemmas (length $\ge 3$, minimum count $\ge 10$ per variant) that match a counterpart in the data via rule-based transformations (Ijekavian/Ekavian *ije/je* $\to$ *e*, *-io* $\to$ *-eo*, *-ijun* $\to$ *-ion*, *eu* $\to$ *ev*, *ć* $\to$ *št*, *toč* $\to$ *tač*).
+   * **Lexical differences (`lexical`):** All remaining lemmas.
+4. **Code Development Note:** The Python scripts in this repository were developed with the assistance of Claude (Sonnet 5.5) through iterative ("vibe coding") prompting; all classification rules, statistical formulas, and outputs were verified by the author.
 
 ## Requirements
-* Python 3.x (core extraction, comparison, and classification scripts use only the Python standard library; `matplotlib 3.11.2` is used for plotting scripts).
+* Python 3.13 (core extraction, comparison, and classification scripts use only the Python standard library; `matplotlib 3.11.2` is used for plotting scripts).
 
 ## Citation
 If you use these scripts or datasets in your research, please cite:
-> [Your Name]. (2026). *Lexical and Phonological Comparison of Croatian and Serbian Corpora* [Data set / Software]. Zenodo. https://doi.org/10.5281/zenodo.xxxxxxx
+> [Your Name]. (2026). *Lexical Comparison of Croatian and Serbian Corpora* [Data set / Software]. Zenodo. https://doi.org/10.5281/zenodo.xxxxxxx
