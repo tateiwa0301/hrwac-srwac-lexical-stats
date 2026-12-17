@@ -1,0 +1,115 @@
+{
+  "recorded_at": "2026-12-18T05:37:19",
+  "python": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "machine": "AMD64",
+  "git_commit": null,
+  "packages": {
+    "Jinja2": "3.1.6",
+    "MarkupSafe": "3.0.3",
+    "certifi": "2026.7.22",
+    "charset-normalizer": "2.0.12",
+    "classla": "2.2.1",
+    "colorama": "0.4.6",
+    "contourpy": "1.4.0",
+    "cycler": "0.12.1",
+    "filelock": "3.32.3",
+    "fonttools": "4.69.1",
+    "fsspec": "2026.7.0",
+    "idna": "3.18",
+    "kiwisolver": "1.5.1",
+    "lxml": "6.1.1",
+    "matplotlib": "3.11.2",
+    "mpmath": "1.3.0",
+    "networkx": "3.6.1",
+    "numpy": "2.5.2",
+    "obeliks": "1.1.6",
+    "packaging": "26.4",
+    "pandas": "3.0.6",
+    "pillow": "13.0.0",
+    "pip": "26.2.1",
+    "protobuf": "4.21.2",
+    "pyparsing": "3.3.3",
+    "python-dateutil": "2.9.0.post0",
+    "regex": "2026.7.19",
+    "reldi-tokeniser": "1.0.3",
+    "requests": "2.28.0",
+    "scipy": "1.18.1",
+    "setuptools": "84.0.0",
+    "six": "1.17.0",
+    "sympy": "1.13.1",
+    "torch": "2.6.0",
+    "tqdm": "4.70.0",
+    "typing_extensions": "4.16.0",
+    "tzdata": "2026.4",
+    "urllib3": "1.26.20"
+  },
+  "scripts": {
+    "classify_differences.py": {
+      "bytes": 9977,
+      "sha256": "9bd80aa91fe8132a1f4429dca97fd2fddc33fc06d4932976793cd573dfc19d4e"
+    },
+    "compare_all.py": {
+      "bytes": 3337,
+      "sha256": "eb07bba092dbf0ef107afa1abbb6944cef289d5174b1215d44b0bf95ced113a0"
+    },
+    "compare_frequencies.py": {
+      "bytes": 2423,
+      "sha256": "3c4a7e84861a0f34285fb2120309ea5a209f8f183b01f8783df822cfc39b492a"
+    },
+    "lemma_frequency_vert.py": {
+      "bytes": 6527,
+      "sha256": "6da3c310c2c16cd19104177aafb367c1f9629b93e46cde98362bf08b20ba2c32"
+    },
+    "make_validation_sample.py": {
+      "bytes": 5300,
+      "sha256": "6e863b06a46376e993f14b0e3900cdfc4c30e39ba3fd28b063d60e304a392ce9"
+    },
+    "plot_differences.py": {
+      "bytes": 7431,
+      "sha256": "76769ecfebdf256c00fe44113ca67e86bc59ba60a1ac661e281fab808277e72c"
+    },
+    "plot_vocab_share.py": {
+      "bytes": 10771,
+      "sha256": "3cefb9c3e30ed25f5cbd4c7d03ee86961216c72846d841146f31bf36627e54a4"
+    },
+    "record_environment.py": {
+      "bytes": 2860,
+      "sha256": "44b71b1c6c2c980e4ab0d928bf0467493ed0aba56b4a2ba87979fa04216f39e3"
+    },
+    "redact_logs.py": {
+      "bytes": 2465,
+      "sha256": "3df1de0250e1078a119c6f76acb1e99cae44d66dc66be2172c280cdb17267f27"
+    },
+    "run_pipeline.py": {
+      "bytes": 4464,
+      "sha256": "6273da834548895262f2b00aa4507f25612853dc6402ac8209f0401c3b53cc92"
+    },
+    "settings.py": {
+      "bytes": 5102,
+      "sha256": "a6ef56edf7b407a15b1846ba907d24ebb6114da1c03a53012efa157554e6b7ac"
+    },
+    "verify_calculations.py": {
+      "bytes": 4873,
+      "sha256": "8abe17682527abbdd6b80ee8cae7eeb4f7cae100367aed43fcc66e8ef956cd55"
+    },
+    "requirements.txt": {
+      "bytes": 15,
+      "sha256": "319983b347dcdca8b62964db51ea1d3e404b551b93a8a5f253e81167f858f4b6"
+    },
+    "CHANGELOG.md": {
+      "bytes": 1955,
+      "sha256": "120145fb40bdb3a50bcbcce8d08d48e72930933c693658dc8c96eb68ff00dad0"
+    }
+  },
+  "inputs": {
+    "hrWaC2.1.14.xml": {
+      "bytes": 2586777016,
+      "sha256": "3b351c27bce56c13a99397fecd525dce453da4283c455964322045a8733433e8"
+    },
+    "srWaC1.1.06.xml": {
+      "bytes": 1446866958,
+      "sha256": "b26b0fb0a6993e87592f6382a5e40e81324e415858ef61b184bd3f36b61ecaef"
+    }
+  }
+}

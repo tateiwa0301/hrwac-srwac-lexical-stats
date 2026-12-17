@@ -1,28 +1,32 @@
 """
 plot_differences.py
-Draw three figures from hr_vs_sr_all.csv (made by classify_differences.py):
+Draw three figures from hr_and_sr_all.csv (made by classify_differences.py):
 
   1_hist_log_ratio.png : distribution of log_ratio, stacked by category
                          (left: all lemmas, right: only reliable differences)
-  2_volcano.png        : log_ratio (x) vs G2 (y, log scale) -- the classic
-                         "how big is the difference vs how sure are we" plot
+  2_volcano.png        : log_ratio (x) vs G2 (y, log scale) -- how big the
+                         difference is vs how sure we are
   3_top_lexical.png    : the lexical lemmas with the most reliable differences,
-                         shown as bars of log_ratio (Croatian-side vs Serbian-side)
+                         shown as bars of log_ratio (side A vs side B)
 
 "Reliable" = G2 above a threshold. By default the threshold is Bonferroni-
 corrected: p < alpha / (number of lemmas compared), converted to G2
 (1 degree of freedom). Override with --g2-threshold.
 Additionally a lemma must have |log_ratio| >= --min-log-ratio (default 1,
-i.e. at least a 2x difference) to appear in figure 3.
+i.e. at least a 2x difference) to appear in figures 2 (labels) and 3.
+
+File names, titles, colours and default thresholds live in settings.py.
 
 Usage:
-    python plot_differences.py --input hr_vs_sr_all.csv --outdir figures
+    python plot_differences.py --input hr_and_sr_all.csv --outdir figures
 """
 
 import argparse
 import csv
 import math
 import os
+
+import settings
 
 try:
     import matplotlib
@@ -32,8 +36,7 @@ try:
 except ImportError:
     raise SystemExit("matplotlib is required:  pip install matplotlib")
 
-COLORS = {"lexical": "#0072B2", "pronunciation": "#E69F00", "proper_noun": "#8C8C8C",
-          "foreign": "#CC79A7"}
+COLORS = settings.COLORS
 CAT_ORDER = ["lexical", "pronunciation", "proper_noun", "foreign"]
 CLIP = 12.0  # log_ratio values beyond +-CLIP are drawn at the edge
 
@@ -64,12 +67,12 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--input", required=True)
     p.add_argument("--outdir", default="figures")
-    p.add_argument("--label-a", default="hr", help="label of corpus A (positive log_ratio)")
-    p.add_argument("--label-b", default="sr", help="label of corpus B (negative log_ratio)")
-    p.add_argument("--alpha", type=float, default=0.05)
+    p.add_argument("--label-a", default=settings.LABEL_A, help="label of corpus A (positive log_ratio)")
+    p.add_argument("--label-b", default=settings.LABEL_B, help="label of corpus B (negative log_ratio)")
+    p.add_argument("--alpha", type=float, default=settings.ALPHA)
     p.add_argument("--g2-threshold", type=float, default=None,
                    help="fixed G2 threshold (default: Bonferroni-corrected from --alpha)")
-    p.add_argument("--min-log-ratio", type=float, default=1.0)
+    p.add_argument("--min-log-ratio", type=float, default=settings.MIN_LOG_RATIO)
     p.add_argument("--top", type=int, default=15, help="bars per side in figure 3")
     p.add_argument("--label-top", type=int, default=8, help="labelled lemmas per side in the volcano plot")
     args = p.parse_args()
@@ -78,6 +81,8 @@ def main():
     n = len(rows)
     thr = args.g2_threshold if args.g2_threshold is not None else chi2_isf_df1(args.alpha / n)
     la, lb = args.label_a, args.label_b
+    F = settings.FIG_FILES
+    T = settings.TITLES_EN
     os.makedirs(args.outdir, exist_ok=True)
     print(f"{n:,} lemmas, G2 threshold = {thr:.1f}")
 
@@ -102,9 +107,9 @@ def main():
         ax.set_xlabel(f"log2 ratio   (<- more in {lb}  |  more in {la} ->)")
         ax.set_ylabel("number of lemmas")
     axes[0].legend()
-    fig.suptitle(f"Distribution of frequency differences: {la} vs {lb}", fontsize=12)
+    fig.suptitle(T["hist"].format(a=la, b=lb), fontsize=12)
     fig.tight_layout()
-    fig.savefig(os.path.join(args.outdir, "1_hist_log_ratio.png"), dpi=200)
+    fig.savefig(os.path.join(args.outdir, F["hist"]), dpi=200)
     plt.close(fig)
 
     # ---- 2. volcano plot ----------------------------------------------
@@ -127,10 +132,10 @@ def main():
     ax.set_xlim(-CLIP - 0.5, CLIP + 0.5)
     ax.set_xlabel(f"log2 ratio   (<- more in {lb}  |  more in {la} ->)")
     ax.set_ylabel("G2 (log scale)  -- how sure the difference is")
-    ax.set_title(f"Volcano plot: {la} vs {lb}  (labels = top lexical lemmas)")
+    ax.set_title(T["volcano"].format(a=la, b=lb), fontsize=10)
     ax.legend(markerscale=2)
     fig.tight_layout()
-    fig.savefig(os.path.join(args.outdir, "2_volcano.png"), dpi=200)
+    fig.savefig(os.path.join(args.outdir, F["volcano"]), dpi=200)
     plt.close(fig)
 
     # ---- 3. top lexical lemmas ----------------------------------------
@@ -149,11 +154,11 @@ def main():
         ax.set_yticklabels([f'{r["lemma"]} ({r["pos"]})' if r.get("pos") else r["lemma"] for r in items])
         ax.axvline(0, color="black", lw=0.8)
         ax.set_xlabel(f"log2 ratio   (<- more in {lb}  |  more in {la} ->)")
-        ax.set_title(f"Lexical lemmas with the most reliable differences\n"
+        ax.set_title(f"{T['top_lexical']}\n"
                      f"(G2 >= {thr:.1f}, |log2 ratio| >= {args.min_log_ratio:g}; top {args.top} per side by G2)",
                      fontsize=10)
         fig.tight_layout()
-        fig.savefig(os.path.join(args.outdir, "3_top_lexical.png"), dpi=200)
+        fig.savefig(os.path.join(args.outdir, F["top_lexical"]), dpi=200)
         plt.close(fig)
     else:
         print("No lexical lemmas passed the thresholds; figure 3 skipped.")

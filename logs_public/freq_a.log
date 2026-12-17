@@ -1,0 +1,38 @@
+# step: freq_a
+# started: 2026-12-18T05:37:25
+# command: C:\Users\<USER>\My project\Assets\serbo-croatian\.venv\Scripts\python.exe C:\Users\<USER>\My project\Assets\serbo-croatian\lemma_frequency_vert.py --input hrWaC2.1.14.xml --output results\freq_hr_modern.csv --lemma-col 2 --tag-col 3
+
+  ... 5,000,000 lines read, 3,452,284 tokens counted
+  ... 10,000,000 lines read, 6,912,137 tokens counted
+  ... 15,000,000 lines read, 10,373,378 tokens counted
+  ... 20,000,000 lines read, 13,842,665 tokens counted
+  ... 25,000,000 lines read, 17,313,808 tokens counted
+  ... 30,000,000 lines read, 20,790,098 tokens counted
+  ... 35,000,000 lines read, 24,267,707 tokens counted
+  ... 40,000,000 lines read, 27,733,696 tokens counted
+  ... 45,000,000 lines read, 31,189,624 tokens counted
+  ... 50,000,000 lines read, 34,633,478 tokens counted
+  ... 55,000,000 lines read, 38,081,191 tokens counted
+  ... 60,000,000 lines read, 41,532,381 tokens counted
+  ... 65,000,000 lines read, 44,985,394 tokens counted
+  ... 70,000,000 lines read, 48,437,133 tokens counted
+  ... 75,000,000 lines read, 51,888,338 tokens counted
+  ... 80,000,000 lines read, 55,335,970 tokens counted
+  ... 85,000,000 lines read, 58,790,057 tokens counted
+  ... 90,000,000 lines read, 62,238,462 tokens counted
+  ... 95,000,000 lines read, 65,689,660 tokens counted
+  ... 100,000,000 lines read, 69,139,531 tokens counted
+  ... 105,000,000 lines read, 72,592,270 tokens counted
+  ... 110,000,000 lines read, 76,043,441 tokens counted
+  ... 115,000,000 lines read, 79,496,080 tokens counted
+  ... 120,000,000 lines read, 82,945,543 tokens counted
+Counted tokens (ordinary words and proper nouns): 83,335,957
+  excluded - no letter in lemma (digits/symbols): 1,337,612
+  excluded - tag X: 1,720,233
+  excluded - tag Y: 388,720
+  excluded - tag Z: 10,974,358
+Unique lemmas: 910,870
+Saved frequency table to results\freq_hr_modern.csv (and results\freq_hr_modern.csv.log.json)
+
+# finished: 2026-12-18T05:41:55
+# return code: 0

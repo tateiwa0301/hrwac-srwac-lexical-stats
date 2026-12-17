@@ -1,0 +1,29 @@
+# step: verify
+# started: 2026-12-18T05:45:13
+# command: C:\Users\<USER>\My project\Assets\serbo-croatian\.venv\Scripts\python.exe C:\Users\<USER>\My project\Assets\serbo-croatian\verify_calculations.py --freq-a results\freq_hr_modern.csv --freq-b results\freq_sr_modern.csv --table results\hr_and_sr_all.csv
+
+token total freq_hr_modern.csv: table sum 83,335,957 vs log 83,335,957 -> OK
+token total freq_sr_modern.csv: table sum 46,256,433 vs log 46,256,433 -> OK
+
+lemma                   a        b      pm_a      pm_b log_ratio  G2(2-term)   G2(2x2)  check
+hteti                   3  240,789      0.04   5205.52   -17.142   496047.42 496855.35  OK
+vrijeme           114,463        0   1373.51      0.00    16.955   101074.02 101130.18  OK
+tokom                   0   23,378      0.00    505.40   -16.362    48167.73  48175.33  OK
+powell                183        6      2.20      0.13     4.081      120.75    120.75  OK
+inovativnost          331      175      3.97      3.78     0.070        0.27      0.27  OK
+štambuk               233        2      2.80      0.04     6.015      186.82    186.82  OK
+parica                 69      116      0.83      2.51    -1.599       55.54     55.54  OK
+karakterizirati       930       23     11.16      0.50     4.488      651.85    651.86  OK
+nedaća                470      217      5.64      4.69     0.266        5.14      5.14  OK
+udisanje              192       80      2.30      1.73     0.414        4.82      4.82  OK
+učionica            1,172      823     14.06     17.79    -0.339       26.32     26.32  OK
+službovati             84       75      1.01      1.62    -0.686        8.79      8.79  OK
+glumište              352       39      4.22      0.84     2.325      137.41    137.41  OK
+
+Bonferroni: alpha 0.05 / m 39,116 = 1.278e-06; G2 threshold 23.46; p-value at threshold 1.278e-06
+table sorted by abs_log_ratio (descending): OK
+
+RESULT: ALL CHECKS PASSED
+
+# finished: 2026-12-18T05:45:18
+# return code: 0

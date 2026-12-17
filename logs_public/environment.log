@@ -1,0 +1,10 @@
+# step: environment
+# started: 2026-12-18T05:37:19
+# command: C:\Users\<USER>\My project\Assets\serbo-croatian\.venv\Scripts\python.exe C:\Users\<USER>\My project\Assets\serbo-croatian\record_environment.py --inputs hrWaC2.1.14.xml srWaC1.1.06.xml --out logs\environment.json
+
+Recorded environment to logs\environment.json
+  input hrWaC2.1.14.xml: 2,586,777,016 bytes, sha256 3b351c27bce56c13a99397fecd525dce453da4283c455964322045a8733433e8
+  input srWaC1.1.06.xml: 1,446,866,958 bytes, sha256 b26b0fb0a6993e87592f6382a5e40e81324e415858ef61b184bd3f36b61ecaef
+
+# finished: 2026-12-18T05:37:25
+# return code: 0

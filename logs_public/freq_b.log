@@ -1,0 +1,27 @@
+# step: freq_b
+# started: 2026-12-18T05:41:55
+# command: C:\Users\<USER>\My project\Assets\serbo-croatian\.venv\Scripts\python.exe C:\Users\<USER>\My project\Assets\serbo-croatian\lemma_frequency_vert.py --input srWaC1.1.06.xml --output results\freq_sr_modern.csv --lemma-col 2 --tag-col 3
+
+  ... 5,000,000 lines read, 3,393,794 tokens counted
+  ... 10,000,000 lines read, 6,796,792 tokens counted
+  ... 15,000,000 lines read, 10,195,194 tokens counted
+  ... 20,000,000 lines read, 13,595,292 tokens counted
+  ... 25,000,000 lines read, 16,994,131 tokens counted
+  ... 30,000,000 lines read, 20,398,467 tokens counted
+  ... 35,000,000 lines read, 23,801,271 tokens counted
+  ... 40,000,000 lines read, 27,203,217 tokens counted
+  ... 45,000,000 lines read, 30,603,489 tokens counted
+  ... 50,000,000 lines read, 34,005,359 tokens counted
+  ... 55,000,000 lines read, 37,406,082 tokens counted
+  ... 60,000,000 lines read, 40,808,506 tokens counted
+  ... 65,000,000 lines read, 44,213,622 tokens counted
+Counted tokens (ordinary words and proper nouns): 46,256,433
+  excluded - no letter in lemma (digits/symbols): 870,771
+  excluded - tag X: 543,001
+  excluded - tag Y: 172,155
+  excluded - tag Z: 6,784,914
+Unique lemmas: 610,436
+Saved frequency table to results\freq_sr_modern.csv (and results\freq_sr_modern.csv.log.json)
+
+# finished: 2026-12-18T05:44:46
+# return code: 0

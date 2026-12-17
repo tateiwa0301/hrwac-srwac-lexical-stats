@@ -1,51 +1,75 @@
-# Lexical Comparison of Croatian and Serbian Corpora
+# クロアチア語・セルビア語のレンマ頻度比較(hrWaC 2.1 × srWaC 1.1)
 
-This repository contains the Python scripts, processed frequency datasets, and visualization code used for the quantitative comparison of Croatian (`hr`) and Serbian (`sr`) vocabulary.
+English summary: Python scripts and results for comparing lemma frequencies between
+Croatian (hrWaC 2.1) and Serbian (srWaC 1.1) web corpora with log ratio and
+log-likelihood (G2, Bonferroni-corrected), and for splitting the differences into
+lexical differences, regular sound/spelling correspondences and proper nouns.
 
-## Overview
-Using large-scale web corpora, this project extracts lemma-level frequency distributions, computes relative frequency ratios (`log_ratio`) and statistical significance/reliability scores (Dunning's Log-Likelihood $G^2$), and classifies vocabulary differences between Croatian and Serbian into distinct linguistic categories (proper nouns, regular phonological/orthographic correspondences, foreign words, and lexical differences).
+## 何をするか
 
-## Data Sources
-The frequency data in this repository are derived from the following corpora provided via the CLARIN.SI repository:
-* **Croatian:** Croatian web corpus `hrWaC 2.1.14`
-* **Serbian:** Serbian web corpus `srWaC 1.1.06`
+1. 縦型形式のコーパス(レンマ・品詞タグ付き)からレンマ別の頻度表を作る
+2. 2つの頻度表を比べ、頻度比(log ratio)と対数尤度(G2)を計算する
+3. 差のある語を「語彙の違い」「発音・綴りの規則的な違い」「固有名詞」に分ける
+4. 差のある語が頻出語彙に占める割合を、図と表にまとめる
 
-*Note: Due to corpus licensing restrictions, the original raw text files are not redistributed in this repository. Only aggregated frequency lists and classification results are provided.*
+統計処理の定義と理由は [STATISTICS.md](STATISTICS.md)、コーパスの出所は [DATA.md](DATA.md)、
+変更履歴は [CHANGELOG.md](CHANGELOG.md) にあります。
 
-## Repository Structure
+## 必要なもの
 
-### Scripts
-* `lemma_frequency_vert.py`: Extracts and aggregates lemma and POS frequencies directly from vertical-format (`hrWaC` / `srWaC`) corpus files, excluding punctuation (`Z` tags).
-* `lemma_frequency.py`: Alternative frequency counter for plain-text corpora using `CLASSLA` (included for supplementary/non-vertical texts).
-* `compare_all.py`: Aligns Croatian and Serbian frequency lists across all lemmas (above `--min-count`, default `100`) and computes `log_ratio` and Dunning's $G^2$.
-* `compare_frequencies.py`: Compares relative frequencies and $G^2$ scores for a specified list of target lemmas.
-* `classify_differences.py`: Merges the frequency tables, calculates relative frequency ratios and $G^2$ reliability scores, and classifies lemmas into categories based on POS distributions and orthographic/phonological correspondence rules.
-* `plot_differences.py` / `plot_vocab_share.py`: Generates summary plots saved in the `figures/` directory.
+- Python 3.13(確認済み)
+- `pip install -r requirements.txt`(matplotlib など)
+- コーパス本体(このリポジトリには含みません): [DATA.md](DATA.md) の手順で取得
 
-### Datasets (`.csv`)
-All CSV datasets contain Croatian and Serbian raw/per-million frequencies alongside their relative frequency ratio (`log_ratio` = $\log_2(\text{hr\_per\_million} / \text{sr\_per\_million})$) and statistical reliability/significance score (`G2`, Dunning's log-likelihood):
-* `hr_vs_sr_all.csv`: Complete merged dataset of all compared lemmas (`combined count >= 100`), sorted by $G^2$.
-* `hr_vs_sr_proper.csv`: Subset of proper nouns (lemmas where `Np` tags account for $\ge 50\%$ of occurrences).
-* `hr_vs_sr_pronunciation.csv`: Subset of items exhibiting regular phonological/orthographic correspondences between Croatian and Serbian (e.g., Ijekavian/Ekavian *ije/je* $\leftrightarrow$ *e*, *-io* $\leftrightarrow$ *-eo*, *-ijun* $\leftrightarrow$ *-ion*, *eu* $\leftrightarrow$ *ev*, *ć* $\leftrightarrow$ *št*, *toč-* $\leftrightarrow$ *tač-*), paired with their counterpart (`partner`).
-* `hr_vs_sr_foreign.csv`: Subset of foreign/residual items (most frequent POS tag `X`).
-* `hr_vs_sr_lexical.csv`: Subset of remaining items representing lexical differences between the two varieties.
+## 実行(一括)
 
-### Output
-* `figures/`: Figures illustrating category distributions and frequency comparisons.
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+python run_pipeline.py --hr hrWaC2.1.14.xml --sr srWaC1.1.06.xml
+```
 
-## Preprocessing & Methodology Notes
-1. **Token Filtering & Normalization (`lemma_frequency_vert.py`):** Structural XML markup lines and punctuation tokens (MULTEXT-East tags starting with `Z`) are excluded prior to counting so they do not inflate total token counts. All lemmas are lowercased and aggregated across part-of-speech (POS) tags.
-2. **Frequency Filtering & Statistical Metrics (`compare_all.py` / `classify_differences.py`):** Lemmas with a combined raw frequency below `100` (`--min-count 100`) across both corpora are excluded to avoid unreliable frequency ratios. Relative frequencies are normalized per million tokens (IPM). To keep `log_ratio` finite when a lemma has zero occurrences in one corpus, zero counts are smoothed with `0.5` prior to computing $\log_2(\text{IPM}_{\text{hr}} / \text{IPM}_{\text{sr}})$. Statistical reliability/significance is evaluated using Dunning's log-likelihood ($G^2$).
-3. **Hierarchical Classification (`classify_differences.py`):** Each lemma is assigned to a single category in the following priority order:
-   * **Proper nouns (`proper_noun`):** Lemmas where proper noun tags (`Np`) account for at least 50% (`--proper-threshold 0.5`) of combined occurrences.
-   * **Foreign/Residual (`foreign`):** Remaining lemmas whose most frequent combined POS tag is `X`.
-   * **Phonological/Orthographic correspondences (`pronunciation`):** Remaining lemmas (length $\ge 3$, minimum count $\ge 10$ per variant) that match a counterpart in the data via rule-based transformations (Ijekavian/Ekavian *ije/je* $\to$ *e*, *-io* $\to$ *-eo*, *-ijun* $\to$ *-ion*, *eu* $\to$ *ev*, *ć* $\to$ *št*, *toč* $\to$ *tač*).
-   * **Lexical differences (`lexical`):** All remaining lemmas.
-4. **Code Development Note:** The Python scripts in this repository were developed with the assistance of Claude (Sonnet 5.5) through iterative ("vibe coding") prompting; all classification rules, statistical formulas, and outputs were verified by the author.
+`results/` に結果、`logs/` に各手順のログと環境の記録(Pythonとパッケージの版、
+スクリプトとコーパスのSHA-256)が出ます。最後に `verify_calculations.py` が
+数値を独立に再計算して照合します。
 
-## Requirements
-* Python 3.13 (core extraction, comparison, and classification scripts use only the Python standard library; `matplotlib 3.11.2` is used for plotting scripts).
+## 主なファイル
 
-## Citation
-If you use these scripts or datasets in your research, please cite:
-> [Your Name]. (2026). *Lexical Comparison of Croatian and Serbian Corpora* [Data set / Software]. Zenodo. https://doi.org/10.5281/zenodo.xxxxxxx
+| ファイル | 役割 |
+|---|---|
+| `settings.py` | ファイル名・題名・基準値・母集団の定義の設定 |
+| `lemma_frequency_vert.py` | レンマ頻度表の作成 |
+| `classify_differences.py` | 比較・分類(`hr_and_sr_*.csv`) |
+| `plot_differences.py`, `plot_vocab_share.py` | 図(`figures/`) |
+| `verify_calculations.py` | 数値の検算 |
+| `make_validation_sample.py` | 分類の人手検証用サンプルの作成と集計 |
+| `record_environment.py`, `run_pipeline.py` | 環境の記録と一括実行 |
+| `redact_logs.py` | ログから個人情報を取り除いた公開用コピーの作成 |
+
+## 結果ファイルの列
+
+`hr_and_sr_all.csv`(`abs_log_ratio` の降順):
+`lemma, pos, pos_name, category, partner, hr_count, sr_count, hr_per_million,
+sr_per_million, log_ratio, abs_log_ratio, G2, more_frequent_in, pos_detail`
+
+## 限界
+
+- 各言語1バッチのみを使用。コーパス間でジャンル・収集サイトの構成が異なる。
+- レンマ・品詞はコーパス付属の自動付与。分類は規則ベース。
+- G2はトークンの独立を仮定する。ウェブ文書では過大になりうる。
+- 標本のぶれを示す基準線・信頼区間は未算出。結果は記述的な値として扱うこと。
+
+詳しくは [STATISTICS.md](STATISTICS.md) の「未実施・限界」を参照。
+
+## ライセンス・引用
+
+- コード: MIT ライセンス([LICENSE](LICENSE))
+- 結果の表・図: CC BY-SA 4.0(元のコーパスのライセンスに合わせる)
+- 引用: [CITATION.cff](CITATION.cff) / Zenodo の DOI: [DOI を記入]
+- コーパス: hrWaC 2.1、srWaC 1.1(CLARIN.SI)。[DATA.md](DATA.md) を参照
+
+## AI支援の開示
+
+スクリプトと文書の作成にAI(Claude, Anthropic)の支援を受けた。計算は
+`verify_calculations.py` による再計算と、手計算で確認した。

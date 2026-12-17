@@ -1,0 +1,5 @@
+﻿threshold_log2,fold,unit,lexical,pronunciation,proper_noun,foreign,none
+1.0,2.0,lemmas,28.88,7.17,15.08,0.0,48.87
+1.0,2.0,tokens,10.62,6.03,2.75,0.0,80.61
+3.0,8.0,lemmas,14.48,6.72,8.87,0.0,69.93
+3.0,8.0,tokens,4.66,5.77,1.39,0.0,88.18

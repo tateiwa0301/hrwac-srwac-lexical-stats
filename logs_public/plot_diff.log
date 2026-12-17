@@ -1,0 +1,10 @@
+# step: plot_diff
+# started: 2026-12-18T05:45:03
+# command: C:\Users\<USER>\My project\Assets\serbo-croatian\.venv\Scripts\python.exe C:\Users\<USER>\My project\Assets\serbo-croatian\plot_differences.py --input results\hr_and_sr_all.csv --outdir results\figures
+
+39,116 lemmas, G2 threshold = 23.5
+reliable (G2 >= threshold): 24,825
+Figures saved in results\figures/
+
+# finished: 2026-12-18T05:45:09
+# return code: 0

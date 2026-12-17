@@ -1,0 +1,15 @@
+# step: classify
+# started: 2026-12-18T05:44:46
+# command: C:\Users\<USER>\My project\Assets\serbo-croatian\.venv\Scripts\python.exe C:\Users\<USER>\My project\Assets\serbo-croatian\classify_differences.py --a results\freq_hr_modern.csv --b results\freq_sr_modern.csv --prefix results\hr_and_sr
+
+(no rows for results\hr_and_sr_foreign.csv)
+hr: 83,335,957 tokens   sr: 46,256,433 tokens   lemmas compared: 39,116
+category         all lemmas    top 500 by |log ratio|
+proper_noun           8,342                        28
+pronunciation         2,926                       328
+foreign                   0                         0
+lexical              27,848                       144
+Saved results\hr_and_sr_*.csv and results\hr_and_sr_run.log.json
+
+# finished: 2026-12-18T05:45:03
+# return code: 0

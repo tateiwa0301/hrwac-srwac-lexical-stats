@@ -1,0 +1,63 @@
+{
+  "started": "2026-12-18T05:37:19",
+  "steps": [
+    {
+      "step": "environment",
+      "command": "C:\\Users\\<REDACTED>\\My project\\Assets\\serbo-croatian\\.venv\\Scripts\\python.exe C:\\Users\\<REDACTED>\\My project\\Assets\\serbo-croatian\\record_environment.py --inputs hrWaC2.1.14.xml srWaC1.1.06.xml --out logs\\environment.json",
+      "started": "2026-12-18T05:37:19",
+      "finished": "2026-12-18T05:37:25",
+      "return_code": 0,
+      "log": "logs\\environment.log"
+    },
+    {
+      "step": "freq_a",
+      "command": "C:\\Users\\<REDACTED>\\My project\\Assets\\serbo-croatian\\.venv\\Scripts\\python.exe C:\\Users\\<REDACTED>\\My project\\Assets\\serbo-croatian\\lemma_frequency_vert.py --input hrWaC2.1.14.xml --output results\\freq_hr_modern.csv --lemma-col 2 --tag-col 3",
+      "started": "2026-12-18T05:37:25",
+      "finished": "2026-12-18T05:41:55",
+      "return_code": 0,
+      "log": "logs\\freq_a.log"
+    },
+    {
+      "step": "freq_b",
+      "command": "C:\\Users\\<REDACTED>\\My project\\Assets\\serbo-croatian\\.venv\\Scripts\\python.exe C:\\Users\\<REDACTED>\\My project\\Assets\\serbo-croatian\\lemma_frequency_vert.py --input srWaC1.1.06.xml --output results\\freq_sr_modern.csv --lemma-col 2 --tag-col 3",
+      "started": "2026-12-18T05:41:55",
+      "finished": "2026-12-18T05:44:46",
+      "return_code": 0,
+      "log": "logs\\freq_b.log"
+    },
+    {
+      "step": "classify",
+      "command": "C:\\Users\\<REDACTED>\\My project\\Assets\\serbo-croatian\\.venv\\Scripts\\python.exe C:\\Users\\<REDACTED>\\My project\\Assets\\serbo-croatian\\classify_differences.py --a results\\freq_hr_modern.csv --b results\\freq_sr_modern.csv --prefix results\\hr_and_sr",
+      "started": "2026-12-18T05:44:46",
+      "finished": "2026-12-18T05:45:03",
+      "return_code": 0,
+      "log": "logs\\classify.log"
+    },
+    {
+      "step": "plot_diff",
+      "command": "C:\\Users\\<REDACTED>\\My project\\Assets\\serbo-croatian\\.venv\\Scripts\\python.exe C:\\Users\\<REDACTED>\\My project\\Assets\\serbo-croatian\\plot_differences.py --input results\\hr_and_sr_all.csv --outdir results\\figures",
+      "started": "2026-12-18T05:45:03",
+      "finished": "2026-12-18T05:45:09",
+      "return_code": 0,
+      "log": "logs\\plot_diff.log"
+    },
+    {
+      "step": "plot_share",
+      "command": "C:\\Users\\<REDACTED>\\My project\\Assets\\serbo-croatian\\.venv\\Scripts\\python.exe C:\\Users\\<REDACTED>\\My project\\Assets\\serbo-croatian\\plot_vocab_share.py --input results\\hr_and_sr_all.csv --outdir results\\figures",
+      "started": "2026-12-18T05:45:09",
+      "finished": "2026-12-18T05:45:13",
+      "return_code": 0,
+      "log": "logs\\plot_share.log"
+    },
+    {
+      "step": "verify",
+      "command": "C:\\Users\\<REDACTED>\\My project\\Assets\\serbo-croatian\\.venv\\Scripts\\python.exe C:\\Users\\<REDACTED>\\My project\\Assets\\serbo-croatian\\verify_calculations.py --freq-a results\\freq_hr_modern.csv --freq-b results\\freq_sr_modern.csv --table results\\hr_and_sr_all.csv",
+      "started": "2026-12-18T05:45:13",
+      "finished": "2026-12-18T05:45:18",
+      "return_code": 0,
+      "log": "logs\\verify.log"
+    }
+  ],
+  "finished": "2026-12-18T05:45:18",
+  "all_ok": true
+}

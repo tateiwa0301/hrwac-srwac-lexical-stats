@@ -1,0 +1,16 @@
+# step: plot_share
+# started: 2026-12-18T05:45:09
+# command: C:\Users\<USER>\My project\Assets\serbo-croatian\.venv\Scripts\python.exe C:\Users\<USER>\My project\Assets\serbo-croatian\plot_vocab_share.py --input results\hr_and_sr_all.csv --outdir results\figures
+
+39,116 lemmas, 124,574,287 tokens, G2 threshold = 23.5
+
+Share of compared vocabulary with a reliable difference (%):
+  >= 2x  lemmas   total  51.1   lexical=28.9  pronunciation=7.2  proper_noun=15.1
+  >= 2x  tokens   total  19.4   lexical=10.6  pronunciation=6.0  proper_noun=2.8
+  >= 8x  lemmas   total  30.1   lexical=14.5  pronunciation=6.7  proper_noun=8.9
+  >= 8x  tokens   total  11.8   lexical=4.7  pronunciation=5.8  proper_noun=1.4
+
+Figures and share_summary.csv saved in results\figures/
+
+# finished: 2026-12-18T05:45:13
+# return code: 0

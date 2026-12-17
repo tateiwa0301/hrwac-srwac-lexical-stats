@@ -10,8 +10,14 @@ so the defaults below are --lemma-col 2 --tag-col 3. Check srWaC
 separately (open it and look at a few token lines) in case its
 column order differs.
 
-Punctuation tokens (tag starting with "Z") are skipped, so they do
-not inflate the total used for per-million frequencies.
+WHICH TOKENS ARE COUNTED (the "population" of the later percentages)
+  excluded : tokens whose tag starts with Z (punctuation), X (foreign words,
+             typos, URLs ...) or Y (abbreviations)   [settings.EXCLUDE_TAG_INITIALS]
+  excluded : tokens whose lemma has no letter at all (digits, symbols)
+             [settings.REQUIRE_ALPHABETIC_LEMMA]
+  counted  : everything else = ordinary words and proper nouns (Np)
+The number of excluded tokens per reason is printed and saved in
+<output>.log.json, so the population can be reported exactly.
 
 Output CSV columns:
   lemma, raw_count, per_million,
@@ -19,8 +25,7 @@ Output CSV columns:
   pos          : most frequent part of speech of the lemma
                  (Nc common noun, Np proper noun, V verb, A adjective,
                   P pronoun, R adverb, S adposition, C conjunction,
-                  M numeral, Q particle, I interjection, Y abbreviation,
-                  X residual/foreign)
+                  M numeral, Q particle, I interjection)
   pos_detail   : full distribution, e.g. "Nc:900|V:30"
 
 Usage:
@@ -28,15 +33,18 @@ Usage:
 
 Optional: --content-only writes only nouns, verbs, adjectives and adverbs
 (tags starting with N, V, A, R). per_million is still computed against ALL
-non-punctuation tokens, so the numbers stay comparable. Use that file for
-browsing candidate words; run compare_frequencies.py on the normal
-(full) CSV, because it takes the corpus total from the CSV itself.
+counted tokens. Use that file for browsing; run the comparison scripts on
+the normal (full) CSV, because they take the corpus total from the CSV itself.
 """
 
 import argparse
 import csv
+import datetime
+import json
 import sys
 from collections import Counter, defaultdict
+
+import settings
 
 CONTENT = ("N", "V", "A", "R")
 
@@ -46,9 +54,10 @@ def pos_key(tag: str) -> str:
     return tag[:2] if tag[:1] == "N" else tag[:1]
 
 
-def lemma_counts(path: str, lemma_col: int, tag_col: int, encoding: str = "utf-8"):
-    by_key = defaultdict(Counter)  # pos key -> Counter(lemma)
+def lemma_counts(path, lemma_col, tag_col, exclude_initials, require_alpha, encoding="utf-8"):
+    by_key = defaultdict(Counter)   # pos key -> Counter(lemma)
     n_tokens = 0
+    excluded = Counter()            # reason -> number of tokens
     with open(path, encoding=encoding, errors="replace") as f:
         for i, line in enumerate(f, start=1):
             if i % 5_000_000 == 0:
@@ -60,13 +69,18 @@ def lemma_counts(path: str, lemma_col: int, tag_col: int, encoding: str = "utf-8
             if len(cols) <= max(lemma_col, tag_col):
                 continue
             tag = cols[tag_col]
-            if tag.startswith("Z"):
-                continue  # punctuation
+            if tag[:1] in exclude_initials:
+                excluded[f"tag {tag[:1]}"] += 1
+                continue
             lemma = cols[lemma_col].strip().lower()
-            if lemma:
-                by_key[pos_key(tag)][sys.intern(lemma)] += 1
-                n_tokens += 1
-    return by_key, n_tokens
+            if not lemma:
+                continue
+            if require_alpha and not any(ch.isalpha() for ch in lemma):
+                excluded["no letter in lemma (digits/symbols)"] += 1
+                continue
+            by_key[pos_key(tag)][sys.intern(lemma)] += 1
+            n_tokens += 1
+    return by_key, n_tokens, excluded
 
 
 def main():
@@ -76,12 +90,18 @@ def main():
                         help="0-indexed lemma column (default 2, as in hrWaC 2.1)")
     parser.add_argument("--tag-col", type=int, default=3,
                         help="0-indexed tag column (default 3)")
+    parser.add_argument("--exclude-tags", default=settings.EXCLUDE_TAG_INITIALS,
+                        help=f"first letters of tags to leave out (default {settings.EXCLUDE_TAG_INITIALS})")
+    parser.add_argument("--keep-nonalpha", action="store_true",
+                        help="also count tokens whose lemma has no letter (digits, symbols)")
     parser.add_argument("--content-only", action="store_true",
-                        help="write only nouns/verbs/adjectives/adverbs (for browsing, not for compare_frequencies.py)")
+                        help="write only nouns/verbs/adjectives/adverbs (for browsing, not for the comparison scripts)")
     parser.add_argument("--output", default="lemma_frequency.csv")
     args = parser.parse_args()
 
-    by_key, total = lemma_counts(args.input, args.lemma_col, args.tag_col)
+    require_alpha = settings.REQUIRE_ALPHABETIC_LEMMA and not args.keep_nonalpha
+    by_key, total, excluded = lemma_counts(args.input, args.lemma_col, args.tag_col,
+                                           args.exclude_tags, require_alpha)
 
     counts = Counter()
     for key, c in by_key.items():
@@ -99,9 +119,28 @@ def main():
             writer.writerow([lemma, raw, round(raw / total * 1_000_000, 2),
                              proper.get(lemma, 0), dist[0][1], detail])
 
-    print(f"Total tokens (excl. punctuation): {total:,}")
+    log = {
+        "script": "lemma_frequency_vert.py",
+        "run_at": datetime.datetime.now().isoformat(timespec="seconds"),
+        "input": args.input,
+        "output": args.output,
+        "lemma_col": args.lemma_col,
+        "tag_col": args.tag_col,
+        "excluded_tag_initials": args.exclude_tags,
+        "require_alphabetic_lemma": require_alpha,
+        "content_only": args.content_only,
+        "counted_tokens": total,
+        "excluded_tokens": dict(excluded),
+        "unique_lemmas": len(counts),
+    }
+    with open(args.output + ".log.json", "w", encoding="utf-8") as f:
+        json.dump(log, f, ensure_ascii=False, indent=2)
+
+    print(f"Counted tokens (ordinary words and proper nouns): {total:,}")
+    for reason, n in sorted(excluded.items()):
+        print(f"  excluded - {reason}: {n:,}")
     print(f"Unique lemmas: {len(counts):,}")
-    print(f"Saved frequency table to {args.output}")
+    print(f"Saved frequency table to {args.output} (and {args.output}.log.json)")
 
 
 if __name__ == "__main__":
