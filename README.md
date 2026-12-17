@@ -71,5 +71,5 @@ sr_per_million, log_ratio, abs_log_ratio, G2, more_frequent_in, pos_detail`
 
 ## AI支援の開示
 
-スクリプトと文書の作成にAI(Claude, Anthropic)の支援を受けた。計算は
-`verify_calculations.py` による再計算と、手計算で確認した。
+スクリプトと文書の作成にAI(Claude Sonnet 5.5, Anthropic)の支援を受けた。計算は
+`verify_calculations.py` による独立した再計算で確認した。
