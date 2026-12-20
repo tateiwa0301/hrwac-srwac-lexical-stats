@@ -1,0 +1,19 @@
+{
+  "script": "lemma_frequency_vert.py",
+  "run_at": "2026-12-17T06:48:40",
+  "input": "hrWaC2.1.14.xml",
+  "output": "freq_hr_modern.csv",
+  "lemma_col": 2,
+  "tag_col": 3,
+  "excluded_tag_initials": "ZXY",
+  "require_alphabetic_lemma": true,
+  "content_only": false,
+  "counted_tokens": 83335957,
+  "excluded_tokens": {
+    "tag Z": 10974358,
+    "tag X": 1720233,
+    "no letter in lemma (digits/symbols)": 1337612,
+    "tag Y": 388720
+  },
+  "unique_lemmas": 910870
+}

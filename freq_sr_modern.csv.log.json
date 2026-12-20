@@ -1,0 +1,19 @@
+{
+  "script": "lemma_frequency_vert.py",
+  "run_at": "2026-12-17T06:50:37",
+  "input": "srWaC1.1.06.xml",
+  "output": "freq_sr_modern.csv",
+  "lemma_col": 2,
+  "tag_col": 3,
+  "excluded_tag_initials": "ZXY",
+  "require_alphabetic_lemma": true,
+  "content_only": false,
+  "counted_tokens": 46256433,
+  "excluded_tokens": {
+    "no letter in lemma (digits/symbols)": 870771,
+    "tag Z": 6784914,
+    "tag Y": 172155,
+    "tag X": 543001
+  },
+  "unique_lemmas": 610436
+}

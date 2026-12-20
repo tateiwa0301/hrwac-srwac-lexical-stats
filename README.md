@@ -1,4 +1,4 @@
-# クロアチア語・セルビア語のlemma頻度比較(hrWaC 2.1 × srWaC 1.1)
+# クロアチア語・セルビア語のレンマ頻度比較(hrWaC 2.1 × srWaC 1.1)
 
 English summary: Python scripts and results for comparing lemma frequencies between
 Croatian (hrWaC 2.1) and Serbian (srWaC 1.1) web corpora with log ratio and
@@ -7,7 +7,7 @@ lexical differences, regular sound/spelling correspondences and proper nouns.
 
 ## 何をするか
 
-1. 縦型形式のコーパス(lemma・品詞タグ付き)からlemma別の頻度表を作る
+1. 縦型形式のコーパス(レンマ・品詞タグ付き)からレンマ別の頻度表を作る
 2. 2つの頻度表を比べ、頻度比(log ratio)と対数尤度(G2)を計算する
 3. 差のある語を「語彙の違い」「発音・綴りの規則的な違い」「固有名詞」に分ける
 4. 差のある語が頻出語彙に占める割合を、図と表にまとめる
@@ -39,7 +39,7 @@ python run_pipeline.py --hr hrWaC2.1.14.xml --sr srWaC1.1.06.xml
 | ファイル | 役割 |
 |---|---|
 | `settings.py` | ファイル名・題名・基準値・母集団の定義の設定 |
-| `lemma_frequency_vert.py` | lemma頻度表の作成 |
+| `lemma_frequency_vert.py` | レンマ頻度表の作成 |
 | `classify_differences.py` | 比較・分類(`hr_and_sr_*.csv`) |
 | `plot_differences.py`, `plot_vocab_share.py` | 図(`figures/`) |
 | `verify_calculations.py` | 数値の検算 |
@@ -71,5 +71,5 @@ sr_per_million, log_ratio, abs_log_ratio, G2, more_frequent_in, pos_detail`
 
 ## AI支援の開示
 
-スクリプトと文書の作成にAI(Claude Sonnet 5.5, Anthropic)の支援を受けた。計算は
-`verify_calculations.py` による独立した再計算で確認した。
+スクリプトと文書の作成にAI(Claude, Anthropic)の支援を受けた。計算は
+`verify_calculations.py` による再計算と、手計算で確認した。

@@ -1,0 +1,13 @@
+{
+  "script": "classify_differences.py",
+  "run_at": "2026-12-17T06:50:48",
+  "input_a": "freq_hr_modern.csv",
+  "input_b": "freq_sr_modern.csv",
+  "tokens_a": 83335957,
+  "tokens_b": 46256433,
+  "min_count": 100,
+  "pair_min": 10,
+  "proper_threshold": 0.5,
+  "lemmas_compared": 39116,
+  "prefix": "hr_and_sr"
+}
